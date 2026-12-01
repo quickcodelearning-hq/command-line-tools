@@ -1,0 +1,13 @@
+#!/bin/zsh
+set -euo pipefail
+root="${0:A:h}"
+if (( $# == 0 )) && [[ -e "$PWD/MatchedFiles" || -L "$PWD/MatchedFiles" ]]; then
+  print -u2 -- 'No mas. MatchedFiles already exists. Rename or remove it before running again.'
+  exit 2
+fi
+python="${ATB_MATCH_PYTHON:-$root/.venv/bin/python}"
+if [[ ! -x "$python" ]]; then
+  print -u2 'Missing Python environment. Run the setup commands in README.md.'
+  exit 2
+fi
+exec "$python" "$root/matcher.py" "$@"

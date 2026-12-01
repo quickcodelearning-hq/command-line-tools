@@ -1,0 +1,9 @@
+#!/bin/zsh
+set -euo pipefail
+root="${0:A:h}"
+python="${ATB_MATCH_PYTHON:-$root/.venv/bin/python}"
+if [[ ! -x "$python" ]]; then
+  print -u2 'Missing Python environment. Run the setup commands in README.md.'
+  exit 2
+fi
+exec "$python" "$root/matcher.py" "$@"
